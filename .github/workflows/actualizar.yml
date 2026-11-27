@@ -1,0 +1,29 @@
+name: Actualizar reporte
+
+on:
+  schedule:
+    - cron: "0 11 * * 1"  # lunes, 6:00 a. m. hora de Colombia
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: uv run pytest -q
+      - name: Descargar SECOP II y regenerar el reporte
+        env:
+          SECOP_SAL: ${{ secrets.SECOP_SAL }}
+        run: uv run python -m secop todo
+      - name: Publicar cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reporte
+          git diff --cached --quiet || git commit -m "Actualiza el reporte semanal de SECOP II"
+          git push
