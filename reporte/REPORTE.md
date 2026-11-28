@@ -1,6 +1,6 @@
 # Contratación pública en Santander: reporte automático
 
-*Generado el 2026-11-27 a partir de SECOP II (datos.gov.co). Se regenera cada semana.*
+*Generado el 2026-11-28 a partir de SECOP II (datos.gov.co). Se regenera cada semana.*
 
 **Alcance:** 240.266 contratos con valor mayor que cero firmados entre 2021-01-01 y 2026-11-24 por entidades de Santander, por $21.750 mil millones.
 
